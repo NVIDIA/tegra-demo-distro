@@ -43,6 +43,23 @@ See the community-layer README at
 `repos/meta-tegra-community/dynamic-layers/meta-iceoryx2/README.md` for
 ptest configuration and target-side validation.
 
+## Isaac OS benchmark host configuration
+
+`demo-image-isaac-os` adds Isaac OS applications and target tests to the
+Holoscan image. On `jetson-agx-thor-devkit` (T5000), it includes
+`isaac-os-host-tuning` by default. Other machines retain their existing
+package selection.
+
+The Isaac OS image boots to `multi-user.target` by default. Desktop
+packages remain installed; start `xserver-nodm.service` when graphical
+tests are needed. Other image recipes keep their existing default targets.
+
+Follow the community layer's [Isaac OS host optimization instructions](../../../../repos/meta-tegra-community/dynamic-layers/meta-iceoryx2/recipes-isaac-os/README.md#host-optimization-for-agx-thor-t5000)
+for the exact `local.conf` settings, the included `isaac-os-host-tuning`
+package, and user verification or corrective steps after flashing.
+Keep those settings in a dedicated benchmark build directory because the
+kernel arguments and power-mode defaults also affect other images built there.
+
 ## SDK
 
 The standard SDK of the image cross-builds Holoscan applications:
