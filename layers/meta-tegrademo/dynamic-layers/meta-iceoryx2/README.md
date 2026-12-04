@@ -14,27 +14,34 @@ is in the build, so `demo-image-holoscan` is skipped without that layer.
 
 ## Build with tegra-demo-distro
 
-Add meta-iceoryx2 to tegra-demo-distro:
+From the distro checkout's root, initialize the pinned submodules and
+check out the provider layer for Holoscan 5.1:
 
-```
-cd repos
-git submodule add -b master https://github.com/nvidia-holoscan/meta-iceoryx2
-cd ../layers
-ln -s ../repos/meta-iceoryx2
+```sh
+git submodule update --init --recursive && (
+    cd repos &&
+    git clone --branch holoscan-sdk-5.1.0 --single-branch \
+        https://github.com/nvidia-holoscan/meta-iceoryx2 &&
+    cd ../layers &&
+    ln -s ../repos/meta-iceoryx2
+)
 ```
 
-Then use the `setup-env` script to start a bitbake shell, and add
-the layer to your build:
+For a validation candidate, use the provider repository and tag specified
+in its QA plan.
 
-```
+Configure and build the image for Jetson AGX Thor:
+
+```sh
+. ./setup-env --machine jetson-agx-thor-devkit \
+    --distro tegrademo-extended build-holoscan-5.1
 bitbake-layers add-layer ../layers/meta-iceoryx2
-```
-
-Finally, build the image using:
-
-```
 bitbake demo-image-holoscan
 ```
+
+See the community-layer README at
+`repos/meta-tegra-community/dynamic-layers/meta-iceoryx2/README.md` for
+ptest configuration and target-side validation.
 
 ## SDK
 

@@ -12,8 +12,7 @@
 	branch = master
 [submodule "repos/meta-tegra-community"]
 	path = repos/meta-tegra-community
-	url = https://github.com/OE4T/meta-tegra-community
-	branch = master
+	url = https://github.com/NVIDIA/meta-tegra-community.git
 [submodule "repos/bitbake"]
 	path = repos/bitbake
 	url = https://github.com/openembedded/bitbake.git
