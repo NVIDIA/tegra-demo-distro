@@ -13,7 +13,6 @@
 [submodule "repos/meta-tegra-community"]
 	path = repos/meta-tegra-community
 	url = https://github.com/NVIDIA/meta-tegra-community.git
-	branch = zcrandall/isaac-os-v0.12
 [submodule "repos/bitbake"]
 	path = repos/bitbake
 	url = https://github.com/openembedded/bitbake.git
